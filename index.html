@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid C4 Diagram Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Mermaid C4 Diagram Generator</h1>
+        
+        <button class="toggle-panel-btn" onclick="toggleInputPanel()" title="Toggle Input Panel">
+            ◀️
+        </button>
+        
+        <div class="component-editor" id="componentEditor">
+            <button class="editor-close" onclick="closeEditor()">×</button>
+            <h3>Component Style</h3>
+            
+            <div class="editor-group">
+                <label>Background Color</label>
+                <input type="color" id="editorBgColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Text Color</label>
+                <input type="color" id="editorTextColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Color</label>
+                <input type="color" id="editorBorderColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Width (px)</label>
+                <input type="number" id="editorBorderWidth" min="1" max="10" value="3" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Style</label>
+                <select id="editorBorderStyle" onchange="updateComponentStyle()">
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                    <option value="double">Double</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="main-layout" id="mainLayout">
+            <div class="panel input-panel">
+                <h2>📝 Paste Mermaid C4 Diagram</h2>
+                <textarea id="mermaidInput" placeholder="Paste your Mermaid C4 diagram here..."></textarea>
+                <button onclick="loadDiagram()">📊 Generate Diagram</button>
+                <a class="example-link" onclick="loadExample()">Load Example</a>
+                
+                <div class="help-text">
+                    <strong>Supported Syntax:</strong><br>
+                    <code>Person(id, "Title", "Desc")</code><br>
+                    <code>System_Ext(id, "Title", "Desc")</code><br>
+                    <code>Container(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerDb(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerQueue(id, "Title", "Tech", "Desc")</code><br>
+                    <code>System_Boundary(id, "Label") { ... }</code><br>
+                    <code>Rel(from, to, "Label", "Tech")</code><br>
+                    <code>Rel_D/Rel_U/Rel_L/Rel_R</code> (directional hints)<br><br>
+                    
+                    <strong>💡 Tips:</strong><br>
+                    • <strong>Click any component to style it</strong> - change colors, borders, etc.<br>
+                    • Use <code>\n</code> in descriptions for line breaks<br>
+                    • <strong>Components push each other</strong> - no overlapping in boundaries<br>
+                    • <strong>Boundaries are draggable</strong> - drag to move entire boundary<br>
+                    • <strong>Click ⬌ button</strong> on boundary to distribute horizontally<br>
+                    • <strong>Components stay within boundaries</strong> - blue glow when hitting edge<br>
+                    • Press <strong>ESC</strong> to close style editor<br>
+                    • <strong>Ctrl+B (Cmd+B)</strong> to hide/show input panel
+                </div>
+                
+                <div id="message"></div>
+            </div>
+            
+            <div class="panel">
+                <div class="controls">
+                    <button onclick="resetPositions()">🔄 Reset Layout</button>
+                    <button onclick="toggleGrid()">📏 Toggle Grid</button>
+                    <button onclick="autoLayout()">🎯 Re-Arrange</button>
+                    <button onclick="resizeCanvas('larger')">⬆️ Taller</button>
+                    <button onclick="resizeCanvas('smaller')">⬇️ Shorter</button>
+                    <button onclick="resizeCanvas('wider')">⬅️➡️ Wider</button>
+                    <button onclick="resizeCanvas('narrower')">➡️⬅️ Narrower</button>
+                    <button class="export" onclick="exportPNG()">📥 Export PNG</button>
+                    <button class="export" onclick="exportSVG()">📥 Export SVG</button>
+                </div>
+                
+                <div id="canvas">
+                    <div id="diagram-title"></div>
+                    <svg id="connections">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/parser.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

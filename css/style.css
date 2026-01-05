@@ -1,0 +1,489 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 32px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    gap: 20px;
+    transition: grid-template-columns 0.3s ease;
+}
+
+.main-layout.collapsed {
+    grid-template-columns: 0px 1fr;
+}
+
+.panel {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.input-panel {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.main-layout.collapsed .input-panel {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.input-panel h2 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 18px;
+}
+
+.input-panel textarea {
+    width: 100%;
+    min-height: 400px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.input-panel button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.input-panel button:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+}
+
+.example-link {
+    color: #667eea;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.controls button {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    color: white;
+    padding: 10px 20px;
+    margin: 0 5px 5px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.controls button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+}
+
+.controls button.export {
+    background: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.controls button.export:hover {
+    background: #45a049;
+}
+
+.toggle-panel-btn {
+    position: fixed;
+    left: 20px;
+    top: 80px;
+    z-index: 1000;
+    background: #667eea !important;
+    border: 2px solid white !important;
+    color: white !important;
+    padding: 10px 15px !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    font-size: 20px !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s !important;
+}
+
+.toggle-panel-btn:hover {
+    background: #5568d3 !important;
+    transform: scale(1.1);
+}
+
+.main-layout.collapsed .toggle-panel-btn {
+    left: 20px;
+}
+
+.component-editor {
+    position: fixed;
+    right: 20px;
+    top: 80px;
+    width: 280px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    z-index: 2000;
+    display: none;
+}
+
+.component-editor.active {
+    display: block;
+}
+
+.component-editor h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+}
+
+.editor-group {
+    margin-bottom: 15px;
+}
+
+.editor-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.editor-group input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.editor-group input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.editor-group select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.editor-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+.editor-close:hover {
+    color: #333;
+}
+
+.component.selected {
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.6);
+    z-index: 12;
+}
+
+#canvas {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    position: relative;
+    width: 100%;
+    min-width: 1200px;
+    height: 1000px;
+    overflow: auto;
+    resize: both;
+    min-height: 600px;
+}
+
+#diagram-title {
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 2px solid #eee;
+}
+
+svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.component {
+    position: absolute;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: move;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    transition: box-shadow 0.3s;
+    min-width: 180px;
+    text-align: center;
+}
+
+.component:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    z-index: 11;
+}
+
+.component.dragging {
+    opacity: 0.8;
+    z-index: 100;
+}
+
+.component.boundary-constrained {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.5);
+}
+
+.component-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.component-tech {
+    font-size: 11px;
+    font-style: italic;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.component-desc {
+    font-size: 11px;
+    line-height: 1.4;
+    opacity: 0.9;
+    white-space: pre-line;
+}
+
+/* Component Types */
+.person {
+    background: #08427b;
+    color: white;
+    border: 3px solid #052e56;
+}
+
+.external {
+    background: #999999;
+    color: white;
+    border: 3px solid #666666;
+}
+
+.container-comp {
+    background: #438dd5;
+    color: white;
+    border: 3px solid #2e6ba6;
+}
+
+.database {
+    background: #438dd5;
+    color: white;
+    border: 3px solid #2e6ba6;
+    border-radius: 8px 8px 50% 50% / 8px 8px 20% 20%;
+}
+
+.queue {
+    background: #438dd5;
+    color: white;
+    border: 3px solid #2e6ba6;
+}
+
+.boundary {
+    position: absolute;
+    border: 3px dashed #cccccc;
+    background: rgba(200, 200, 200, 0.05);
+    border-radius: 10px;
+    z-index: 0;
+    cursor: move;
+}
+
+.boundary:hover {
+    background: rgba(200, 200, 200, 0.1);
+    border-color: #aaaaaa;
+}
+
+.boundary.dragging {
+    opacity: 0.7;
+    z-index: 50;
+}
+
+.boundary.dragging .boundary-label {
+    z-index: 1001;
+}
+
+.boundary-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    pointer-events: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 2px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.boundary-label-text {
+    pointer-events: none;
+}
+
+.distribute-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    pointer-events: auto;
+}
+
+.distribute-btn:hover {
+    background: #5568d3;
+    transform: scale(1.05);
+}
+
+.distribute-btn:active {
+    transform: scale(0.95);
+}
+
+.arrow-label {
+    background: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.arrow-label-tech {
+    font-style: italic;
+    color: #666;
+    font-size: 10px;
+}
+
+marker {
+    fill: #333;
+}
+
+.connection-line {
+    stroke: #333;
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#arrowhead);
+}
+
+.error {
+    color: #d32f2f;
+    background: #ffebee;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.success {
+    color: #2e7d32;
+    background: #e8f5e9;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.help-text {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.help-text code {
+    background: #e0e0e0;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
