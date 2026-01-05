@@ -56,7 +56,7 @@ function parseMermaid(input) {
         }
 
         // Person
-        const personMatch = line.match(/Person(\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'])/);
+        const personMatch = line.match(/Person\((\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["']\)/);
         if (personMatch) {
             comps.push({
                 id: personMatch[1],
@@ -70,7 +70,7 @@ function parseMermaid(input) {
         }
 
         // System_Ext
-        const extMatch = line.match(/System_Ext(\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'])/);
+        const extMatch = line.match(/System_Ext\((\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["']\)/);
         if (extMatch) {
             comps.push({
                 id: extMatch[1],
@@ -84,7 +84,7 @@ function parseMermaid(input) {
         }
 
         // Container
-        const containerMatch = line.match(/Container(\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["'])/);
+        const containerMatch = line.match(/Container\((\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["']\)/);
         if (containerMatch) {
             comps.push({
                 id: containerMatch[1],
@@ -98,7 +98,7 @@ function parseMermaid(input) {
         }
 
         // ContainerDb
-        const dbMatch = line.match(/ContainerDb(\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["'])/);
+        const dbMatch = line.match(/ContainerDb\((\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["']\)/);
         if (dbMatch) {
             comps.push({
                 id: dbMatch[1],
@@ -112,7 +112,7 @@ function parseMermaid(input) {
         }
 
         // ContainerQueue
-        const queueMatch = line.match(/ContainerQueue(\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["'])/);
+        const queueMatch = line.match(/ContainerQueue\((\w+),\s*["']([^"']+)["'],\s*["']([^"']+)["'],\s*["']([^"']+)["']\)/);
         if (queueMatch) {
             comps.push({
                 id: queueMatch[1],
@@ -126,7 +126,7 @@ function parseMermaid(input) {
         }
 
         // System_Boundary
-        const boundaryMatch = line.match(/System_Boundary(\w+),\s*["']([^"']+)["']\)\s*\{?/);
+        const boundaryMatch = line.match(/System_Boundary\((\w+),\s*["']([^"']+)["']\)\s*\{?/);
         if (boundaryMatch) {
             currentBoundary = boundaryMatch[1];
             bounds.push({
@@ -147,7 +147,7 @@ function parseMermaid(input) {
         }
 
         // Relations
-        const relMatch = line.match(/Rel(?:_([UDLR]))?(\w+),\s*(\w+),\s*["']([^"']+)["'](?:,\s*["']([^"']+)["'])?)/);
+        const relMatch = line.match(/Rel(?:_([UDLR]))?\((\w+),\s*(\w+),\s*["']([^"']+)["'](?:,\s*["']([^"']+)["'])?\)/);
         if (relMatch) {
             conns.push({
                 direction: relMatch[1] || null,

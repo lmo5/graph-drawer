@@ -990,4 +990,6 @@ function escapeXml(text) {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+}
