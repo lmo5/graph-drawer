@@ -790,7 +790,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
                 const char = normalized[i];
                 const prevChar = i > 0 ? normalized[i-1] : '';
                 
-                if ((char === '"' || char === "'") && prevChar !== '\') {
+                if ((char === '"' || char === "'") && prevChar !== '\\\\') {
                     if (!inString) {
                         inString = true;
                         stringChar = char;

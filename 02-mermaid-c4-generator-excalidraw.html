@@ -6,6 +6,22 @@
     <title>Mermaid C4 Diagram Generator - Excalidraw Style</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-color: #f8fafc;
+            --panel-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --primary-color: #8b5cf6; /* Violet for Excalidraw theme */
+            --primary-hover: #7c3aed;
+            --primary-text: #ffffff;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --radius: 0.5rem;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,10 +29,12 @@
         }
 
         body {
-            font-family: 'Caveat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px;
+            line-height: 1.5;
         }
 
         .container {
@@ -25,18 +43,29 @@
         }
 
         h1 {
-            color: white;
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 32px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: var(--text-primary);
+            text-align: left;
+            margin-bottom: 24px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
         }
 
         .main-layout {
             display: grid;
-            grid-template-columns: 450px 1fr;
-            gap: 20px;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
             transition: grid-template-columns 0.3s ease;
+            position: relative;
         }
         
         .main-layout.collapsed {
@@ -44,14 +73,17 @@
         }
 
         .panel {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            background: var(--panel-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
         }
 
         .input-panel {
-            max-height: calc(100vh - 120px);
+            max-height: calc(100vh - 100px);
             overflow-y: auto;
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
@@ -61,193 +93,320 @@
             transform: translateX(-20px);
             pointer-events: none;
             overflow: hidden;
+            padding: 0;
+            border: none;
         }
 
         .input-panel h2 {
-            margin-bottom: 15px;
-            color: #333;
+            margin-bottom: 16px;
+            color: var(--text-primary);
             font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .input-panel textarea {
             width: 100%;
             min-height: 400px;
-            padding: 10px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            resize: vertical;
-            line-height: 1.5;
-        }
-
-        .input-panel button {
-            width: 100%;
             padding: 12px;
-            margin-top: 10px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 13px;
+            resize: vertical;
+            line-height: 1.6;
+            background-color: #f8fafc;
+            color: var(--text-primary);
+            transition: border-color 0.2s;
+        }
+        
+        .input-panel textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            ring: 2px solid var(--primary-color);
         }
 
-        .input-panel button:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+        
+        .btn-block {
+            width: 100%;
+            margin-top: 12px;
         }
 
         .example-link {
-            color: #667eea;
-            text-decoration: underline;
+            color: var(--primary-color);
+            text-decoration: none;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 13px;
             display: inline-block;
-            margin-top: 10px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+        
+        .example-link:hover {
+            text-decoration: underline;
         }
 
         .controls {
-            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 20px;
-            background: rgba(255,255,255,0.1);
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .controls button {
-            background: rgba(255,255,255,0.2);
-            border: 2px solid white;
-            color: white;
-            padding: 10px 20px;
-            margin: 0 5px 5px 5px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-
-        .controls button:hover {
-            background: rgba(255,255,255,0.4);
-            transform: translateY(-2px);
-        }
-
-        .controls button.export {
-            background: #4CAF50;
-            border-color: #4CAF50;
-        }
-
-        .controls button.export:hover {
-            background: #45a049;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
         }
         
+        .controls button {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
         .toggle-panel-btn {
-            position: fixed;
-            left: 20px;
-            top: 80px;
-            z-index: 1000;
-            background: #667eea !important;
-            border: 2px solid white !important;
-            color: white !important;
-            padding: 10px 15px !important;
-            border-radius: 5px !important;
-            cursor: pointer !important;
-            font-size: 20px !important;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            transition: all 0.3s !important;
+            position: absolute;
+            left: -16px;
+            top: 24px;
+            z-index: 100;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border-radius: 50%;
+            background: white !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-secondary) !important;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
         }
         
         .toggle-panel-btn:hover {
-            background: #5568d3 !important;
+            color: var(--primary-color) !important;
             transform: scale(1.1);
         }
         
         .main-layout.collapsed .toggle-panel-btn {
-            left: 20px;
+            left: 0;
         }
         
+        /* Editor Styles */
         .component-editor {
             position: fixed;
-            right: 20px;
-            top: 80px;
-            width: 280px;
+            right: 24px;
+            top: 84px;
+            width: 300px;
             background: white;
-            border-radius: 10px;
+            border-radius: var(--radius);
             padding: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
             z-index: 2000;
             display: none;
         }
         
         .component-editor.active {
             display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .component-editor h3 {
-            margin: 0 0 15px 0;
-            color: #333;
+            margin: 0 0 16px 0;
+            color: var(--text-primary);
             font-size: 16px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
+            font-weight: 600;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         
         .editor-group {
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
         
         .editor-group label {
             display: block;
             font-size: 12px;
-            font-weight: bold;
-            color: #555;
-            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
         }
         
         .editor-group input[type="color"] {
             width: 100%;
-            height: 40px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
             cursor: pointer;
+            padding: 2px;
+            background: white;
         }
         
-        .editor-group input[type="number"] {
-            width: 100%;
-            padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        
+        .editor-group input[type="number"],
         .editor-group select {
             width: 100%;
             padding: 8px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
             font-size: 14px;
-            cursor: pointer;
+            background-color: white;
+            color: var(--text-primary);
         }
         
         .editor-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
             background: none;
             border: none;
-            font-size: 20px;
+            color: var(--text-secondary);
             cursor: pointer;
-            color: #999;
+            padding: 4px;
         }
         
         .editor-close:hover {
-            color: #333;
+            color: var(--danger-color);
+            background: none;
+            transform: none;
+        }
+        
+        /* Canvas & Diagram - Excalidraw Specific */
+        #canvas {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 0 20px rgb(0 0 0 / 0.02);
+            position: relative;
+            width: 100%;
+            min-width: 1200px;
+            height: 1000px;
+            overflow: auto;
+            resize: both;
+            min-height: 600px;
+        }
+
+        #diagram-title {
+            text-align: center;
+            padding: 24px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Caveat', cursive;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Excalidraw Component Styles */
+        .component {
+            position: absolute;
+            border-radius: 3px;
+            padding: 16px;
+            cursor: move;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: box-shadow 0.2s;
+            min-width: 180px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            transform: rotate(-0.5deg);
+            border-style: solid !important;
+            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.05));
+            background-color: white;
+        }
+
+        .component:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .component:hover {
+            box-shadow: 3px 3px 12px rgba(0,0,0,0.15);
+            z-index: 11;
+            transform: rotate(0deg) scale(1.02);
+            transition: all 0.2s ease;
+        }
+
+        .component.dragging {
+            opacity: 0.9;
+            z-index: 100;
         }
         
         .component.selected {
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.6);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.4), 2px 2px 8px rgba(0,0,0,0.1);
+            border-color: var(--primary-color) !important;
             z-index: 12;
+        }
+        
+        .component.boundary-constrained {
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+
+        .component-title {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 4px;
+            font-family: 'Caveat', cursive;
+        }
+
+        .component-tech {
+            font-size: 16px;
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 6px;
+            font-family: 'Caveat', cursive;
+        }
+
+        .component-desc {
+            font-size: 16px;
+            line-height: 1.3;
+            opacity: 0.9;
+            white-space: pre-line;
+            font-family: 'Caveat', cursive;
         }
         
         /* Fill patterns */
@@ -270,243 +429,128 @@
                 currentColor 3px,
                 currentColor 4px
             );
-            opacity: 0.15;
+            opacity: 0.1;
         }
         
         .fill-cross-hatch {
             background-image: 
                 repeating-linear-gradient(45deg, transparent, transparent 3px, currentColor 3px, currentColor 4px),
                 repeating-linear-gradient(-45deg, transparent, transparent 3px, currentColor 3px, currentColor 4px);
-            opacity: 0.15;
+            opacity: 0.1;
         }
         
         .fill-dots {
             background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
             background-size: 8px 8px;
-            opacity: 0.2;
-        }
-        
-        .fill-none {
-            opacity: 0;
+            opacity: 0.15;
         }
 
-        #canvas {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            position: relative;
-            width: 100%;
-            min-width: 1200px;
-            height: 1000px;
-            overflow: auto;
-            resize: both;
-            min-height: 600px;
-        }
-
-        #diagram-title {
-            text-align: center;
-            padding: 20px;
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-            border-bottom: 2px solid #eee;
-        }
-
-        svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .component {
-            position: absolute;
-            border-radius: 3px;
-            padding: 15px;
-            cursor: move;
-            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
-            z-index: 10;
-            transition: box-shadow 0.3s;
-            min-width: 180px;
-            text-align: center;
-            font-family: 'Caveat', cursive;
-            font-size: 18px;
-            transform: rotate(-0.5deg);
-            border-style: solid !important;
-            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.1));
-        }
-
-        .component:nth-child(even) {
-            transform: rotate(0.5deg);
-        }
-
-        .component:hover {
-            box-shadow: 3px 3px 12px rgba(0,0,0,0.25);
-            z-index: 11;
-            transform: rotate(0deg) scale(1.02);
-        }
-
-        .component.dragging {
-            opacity: 0.8;
-            z-index: 100;
-        }
-        
-        .component.boundary-constrained {
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.5);
-        }
-
-        .component-title {
-            font-weight: 700;
-            font-size: 20px;
-            margin-bottom: 5px;
-            font-family: 'Caveat', cursive;
-        }
-
-        .component-tech {
-            font-size: 16px;
-            font-style: italic;
-            opacity: 0.8;
-            margin-bottom: 5px;
-            font-family: 'Caveat', cursive;
-        }
-
-        .component-desc {
-            font-size: 16px;
-            line-height: 1.4;
-            opacity: 0.9;
-            white-space: pre-line;
-            font-family: 'Caveat', cursive;
-        }
-
-        /* Component Types */
+        /* Component Types Colors (Muted for Excalidraw feel) */
         .person {
-            background: #08427b;
-            color: white;
-            border: 3px solid #052e56;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border: 3px solid #1e3a8a;
         }
 
         .external {
-            background: #999999;
-            color: white;
-            border: 3px solid #666666;
+            background: #f8fafc;
+            color: #475569;
+            border: 3px solid #475569;
         }
 
         .container-comp {
-            background: #438dd5;
-            color: white;
-            border: 3px solid #2e6ba6;
+            background: #f0f9ff;
+            color: #0c4a6e;
+            border: 3px solid #0c4a6e;
         }
 
         .database {
-            background: #438dd5;
-            color: white;
-            border: 3px solid #2e6ba6;
-            border-radius: 8px 8px 50% 50% / 8px 8px 20% 20%;
+            background: #f0fdf4;
+            color: #14532d;
+            border: 3px solid #14532d;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
         }
 
         .queue {
-            background: #438dd5;
-            color: white;
-            border: 3px solid #2e6ba6;
+            background: #faf5ff;
+            color: #581c87;
+            border: 3px solid #581c87;
         }
 
+        /* Boundary Styles */
         .boundary {
             position: absolute;
-            border: 2px dashed #999999;
-            background: rgba(255, 255, 224, 0.1);
-            border-radius: 5px;
+            border: 2px dashed #94a3b8;
+            background: rgba(248, 250, 252, 0.4);
+            border-radius: 8px;
             z-index: 0;
             cursor: move;
             transform: rotate(-0.3deg);
         }
         
         .boundary:hover {
-            background: rgba(255, 255, 224, 0.2);
-            border-color: #777777;
+            background: rgba(241, 245, 249, 0.6);
+            border-color: #64748b;
         }
         
-        .boundary.dragging {
-            opacity: 0.7;
-            z-index: 50;
-        }
-        
-        .boundary.dragging .boundary-label {
-            z-index: 1001;
-        }
-
         .boundary-label {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            font-weight: bold;
-            color: #333;
+            top: -16px;
+            left: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
             font-size: 16px;
             background: white;
-            padding: 8px 15px;
-            border-radius: 6px;
-            pointer-events: auto;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            border: 2px solid #667eea;
+            padding: 4px 12px;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            border: 2px solid var(--border-color);
             display: flex;
             align-items: center;
-            gap: 10px;
-        }
-        
-        .boundary-label-text {
-            pointer-events: none;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+            z-index: 5;
+            font-family: 'Caveat', cursive;
         }
         
         .distribute-btn {
-            background: #667eea;
-            color: white;
+            background: none;
             border: none;
-            padding: 4px 8px;
-            border-radius: 4px;
+            color: var(--text-secondary);
+            padding: 2px;
             cursor: pointer;
-            font-size: 12px;
-            transition: all 0.2s;
-            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            border-radius: 4px;
         }
         
         .distribute-btn:hover {
-            background: #5568d3;
-            transform: scale(1.05);
-        }
-        
-        .distribute-btn:active {
-            transform: scale(0.95);
+            background: #f1f5f9;
+            color: var(--primary-color);
         }
 
+        /* Connections */
         .arrow-label {
-            background: #fffef7;
+            background: #ffffff;
             padding: 6px 10px;
-            border-radius: 3px;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
             font-size: 16px;
-            border: 2px solid #ddd;
-            box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
             pointer-events: none;
             z-index: 5;
             font-family: 'Caveat', cursive;
             transform: rotate(-1deg);
+            color: var(--text-primary);
         }
 
         .arrow-label-tech {
             font-style: italic;
-            color: #666;
+            color: var(--text-secondary);
             font-size: 14px;
-            font-family: 'Caveat', cursive;
-        }
-
-        marker {
-            fill: #333;
         }
 
         .connection-line {
-            stroke: #333;
+            stroke: #334155;
             stroke-width: 2.5;
             fill: none;
             marker-end: url(#arrowhead);
@@ -514,59 +558,176 @@
             stroke-linejoin: round;
         }
 
+        marker {
+            fill: #334155;
+        }
+
+        /* Messages */
+        #message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        #message.active {
+            display: block;
+        }
+        
         .error {
-            color: #d32f2f;
-            background: #ffebee;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-size: 12px;
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
         }
 
         .success {
-            color: #2e7d32;
-            background: #e8f5e9;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-size: 12px;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
         }
 
         .help-text {
-            font-size: 12px;
-            color: #666;
-            line-height: 1.5;
-            margin-top: 10px;
-            padding: 10px;
-            background: #f5f5f5;
-            border-radius: 5px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 24px;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
         }
 
         .help-text code {
-            background: #e0e0e0;
+            background: #e2e8f0;
             padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 11px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-primary);
+        }
+        
+        .help-text strong {
+            color: var(--text-primary);
         }
 
         @media (max-width: 1200px) {
             .main-layout {
                 grid-template-columns: 1fr;
             }
+            .toggle-panel-btn {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Icons SVG Sprite -->
+    <svg style="display: none;">
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></symbol>
+        <symbol id="icon-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></symbol>
+        <symbol id="icon-move-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 8 22 12 18 16"></polyline><polyline points="6 8 2 12 6 16"></polyline><line x1="2" y1="12" x2="22" y2="12"></line></symbol>
+        <symbol id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></symbol>
+    </svg>
+
     <div class="container">
-        <h1>🎨 Mermaid C4 Diagram Generator (Excalidraw Style)</h1>
+        <h1>
+            <svg class="icon"><use href="#icon-layout"/></svg>
+            Mermaid C4 Diagram Generator <span style="font-weight: 400; opacity: 0.7; font-size: 0.8em; margin-left: 10px;">(Excalidraw Style)</span>
+        </h1>
         
-        <button class="toggle-panel-btn" onclick="toggleInputPanel()" title="Toggle Input Panel">
-            ◀️
-        </button>
+        <div class="main-layout" id="mainLayout">
+            <button class="toggle-panel-btn" onclick="toggleInputPanel()" title="Hide Input Panel">
+                <svg class="icon"><use href="#icon-chevron-left"/></svg>
+            </button>
         
+            <div class="panel input-panel">
+                <h2>
+                    <svg class="icon"><use href="#icon-layout"/></svg>
+                    Editor
+                </h2>
+                <textarea id="mermaidInput" placeholder="Paste your Mermaid C4 diagram here..."></textarea>
+                <button class="btn-primary btn-block" onclick="loadDiagram()">
+                    <svg class="icon"><use href="#icon-play"/></svg>
+                    Generate Diagram
+                </button>
+                <a class="example-link" onclick="loadExample()">Load Example Template</a>
+                
+                <div id="message"></div>
+
+                <div class="help-text">
+                    <strong>Syntax Guide:</strong><br><br>
+                    <code>Person(id, "Title", "Desc")</code><br>
+                    <code>System_Ext(id, "Title", "Desc")</code><br>
+                    <code>Container(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerDb(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerQueue(id, "Title", "Tech", "Desc")</code><br>
+                    <code>System_Boundary(id, "Label") { ... }</code><br>
+                    <code>Rel(from, to, "Label", "Tech")</code><br><br>
+                    
+                    <strong>Features:</strong><br>
+                    • Click components to customize colors<br>
+                    • Drag boundaries to move groups<br>
+                    • Use the distribute tool on boundaries
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="controls">
+                    <button class="btn-secondary" onclick="resetPositions()">
+                        <svg class="icon"><use href="#icon-refresh"/></svg> Reset
+                    </button>
+                    <button class="btn-secondary" onclick="toggleGrid()">
+                        <svg class="icon"><use href="#icon-grid"/></svg> Grid
+                    </button>
+                    <button class="btn-secondary" onclick="autoLayout()">
+                        <svg class="icon"><use href="#icon-layout"/></svg> Auto-Layout
+                    </button>
+                    <div style="flex-grow: 1;"></div>
+                    <button class="btn-secondary" onclick="resizeCanvas('larger')" title="Increase Height">
+                        <svg class="icon"><use href="#icon-arrow-down"/></svg>
+                    </button>
+                    <button class="btn-secondary" onclick="resizeCanvas('wider')" title="Increase Width">
+                        <svg class="icon"><use href="#icon-maximize"/></svg>
+                    </button>
+                    <button class="btn-secondary" onclick="exportPNG()">
+                        <svg class="icon"><use href="#icon-download"/></svg> PNG
+                    </button>
+                    <button class="btn-secondary" onclick="exportSVG()">
+                        <svg class="icon"><use href="#icon-download"/></svg> SVG
+                    </button>
+                </div>
+                
+                <div id="canvas">
+                    <div id="diagram-title"></div>
+                    <svg id="connections">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#334155"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Editor Panel -->
         <div class="component-editor" id="componentEditor">
-            <button class="editor-close" onclick="closeEditor()">×</button>
-            <h3>Component Style</h3>
+            <h3>
+                <span>Edit Style</span>
+                <button class="editor-close" onclick="closeEditor()">
+                    <svg class="icon"><use href="#icon-x"/></svg>
+                </button>
+            </h3>
             
             <div class="editor-group">
                 <label>Background Color</label>
@@ -609,64 +770,6 @@
                 </select>
             </div>
         </div>
-        
-        <div class="main-layout" id="mainLayout">
-            <div class="panel input-panel">
-                <h2>📝 Paste Mermaid C4 Diagram</h2>
-                <textarea id="mermaidInput" placeholder="Paste your Mermaid C4 diagram here..."></textarea>
-                <button onclick="loadDiagram()">📊 Generate Diagram</button>
-                <a class="example-link" onclick="loadExample()">Load Example</a>
-                
-                <div class="help-text">
-                    <strong>Supported Syntax:</strong><br>
-                    <code>Person(id, "Title", "Desc")</code><br>
-                    <code>System_Ext(id, "Title", "Desc")</code><br>
-                    <code>Container(id, "Title", "Tech", "Desc")</code><br>
-                    <code>ContainerDb(id, "Title", "Tech", "Desc")</code><br>
-                    <code>ContainerQueue(id, "Title", "Tech", "Desc")</code><br>
-                    <code>System_Boundary(id, "Label") { ... }</code><br>
-                    <code>Rel(from, to, "Label", "Tech")</code><br>
-                    <code>Rel_D/Rel_U/Rel_L/Rel_R</code> (directional hints)<br><br>
-                    
-                    <strong>💡 Tips:</strong><br>
-                    • <strong>Click any component to style it</strong> - change colors, borders, etc.<br>
-                    • Use <code>\n</code> in descriptions for line breaks<br>
-                    • <strong>Components push each other</strong> - no overlapping in boundaries<br>
-                    • <strong>Boundaries are draggable</strong> - drag to move entire boundary<br>
-                    • <strong>Click ⬌ button</strong> on boundary to distribute horizontally<br>
-                    • <strong>Components stay within boundaries</strong> - blue glow when hitting edge<br>
-                    • Press <strong>ESC</strong> to close style editor<br>
-                    • <strong>Ctrl+B (Cmd+B)</strong> to hide/show input panel
-                </div>
-                
-                <div id="message"></div>
-            </div>
-            
-            <div class="panel">
-                <div class="controls">
-                    <button onclick="resetPositions()">🔄 Reset Layout</button>
-                    <button onclick="toggleGrid()">📏 Toggle Grid</button>
-                    <button onclick="autoLayout()">🎯 Re-Arrange</button>
-                    <button onclick="resizeCanvas('larger')">⬆️ Taller</button>
-                    <button onclick="resizeCanvas('smaller')">⬇️ Shorter</button>
-                    <button onclick="resizeCanvas('wider')">⬅️➡️ Wider</button>
-                    <button onclick="resizeCanvas('narrower')">➡️⬅️ Narrower</button>
-                    <button class="export" onclick="exportPNG()">📥 Export PNG</button>
-                    <button class="export" onclick="exportSVG()">📥 Export SVG</button>
-                </div>
-                
-                <div id="canvas">
-                    <div id="diagram-title"></div>
-                    <svg id="connections">
-                        <defs>
-                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                                <polygon points="0 0, 10 3, 0 6" />
-                            </marker>
-                        </defs>
-                    </svg>
-                </div>
-            </div>
-        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -689,16 +792,16 @@ title "Container Diagram for LOC (Facilities Locator) System"
 
 Person(user, "User / Client", "Consumer of the API")
 
-System_Ext(phenix_api, "Phenix API", "Source of Truth for\\nFacilities & Pickup Points")
-System_Ext(carto_api, "Carto API", "Geolocation &\\nService Coverage")
-System_Ext(ldap_api, "LDAP Service", "Authentication Provider\\nfor API Tokens")
+System_Ext(phenix_api, "Phenix API", "Source of Truth for\nFacilities & Pickup Points")
+System_Ext(carto_api, "Carto API", "Geolocation &\nService Coverage")
+System_Ext(ldap_api, "LDAP Service", "Authentication Provider\nfor API Tokens")
 
 System_Boundary(k8s, "Kubernetes Cluster") {
-    Container(ingress, "Ingress Controller", "Nginx", "Routes external\\nHTTP/HTTPS traffic")
-    Container(loc_app, "loc-code-spr", "Java 17 / Spring Boot", "Core Microservice\\nHolds data in-memory")
-    ContainerDb(pvc_data, "Phenix Data Storage", "PVC (Azure File)", "Stores downloaded\\nCSV/JSON cache")
-    ContainerDb(azure_blob, "Azure Blob Storage", "Azure Storage", "Persists Categories\\nLimits blobs")
-    ContainerQueue(kafka, "Kafka Hub", "Apache Kafka", "Topics:\\nCategory Limits updates")
+    Container(ingress, "Ingress Controller", "Nginx", "Routes external\nHTTP/HTTPS traffic")
+    Container(loc_app, "loc-code-spr", "Java 17 / Spring Boot", "Core Microservice\nHolds data in-memory")
+    ContainerDb(pvc_data, "Phenix Data Storage", "PVC (Azure File)", "Stores downloaded\nCSV/JSON cache")
+    ContainerDb(azure_blob, "Azure Blob Storage", "Azure Storage", "Persists Categories\nLimits blobs")
+    ContainerQueue(kafka, "Kafka Hub", "Apache Kafka", "Topics:\nCategory Limits updates")
 }
 
 Rel_D(user, ingress, "Searches Facilities", "HTTPS")
@@ -716,9 +819,9 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
             const msgDiv = document.getElementById('message');
             msgDiv.className = type;
             msgDiv.textContent = message;
+            msgDiv.classList.add('active');
             setTimeout(() => {
-                msgDiv.textContent = '';
-                msgDiv.className = '';
+                msgDiv.classList.remove('active');
             }, 5000);
         }
 
@@ -748,7 +851,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
                 const char = normalized[i];
                 const prevChar = i > 0 ? normalized[i-1] : '';
                 
-                if ((char === '"' || char === "'") && prevChar !== '\\') {
+                if ((char === '"' || char === "'") && prevChar !== '\\\\') {
                     if (!inString) {
                         inString = true;
                         stringChar = char;
@@ -758,7 +861,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
                     }
                 }
                 
-                if (char === '\n') {
+                if (char === '\\n') {
                     if (inString) {
                         currentLine += ' '; // Replace newline with space inside strings
                     } else {
@@ -998,7 +1101,9 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
                 div.innerHTML = `
                     <div class="boundary-label">
                         <span class="boundary-label-text">${boundary.label}</span>
-                        <button class="distribute-btn" onclick="distributeHorizontally('${boundary.id}')" title="Distribute components horizontally">⬌</button>
+                        <button class="distribute-btn" onclick="distributeHorizontally('${boundary.id}')" title="Distribute components horizontally">
+                            <svg class="icon" style="width:14px;height:14px;"><use href="#icon-move-horizontal"/></svg>
+                        </button>
                     </div>
                 `;
                 
@@ -1034,7 +1139,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
                     }
                 }
                 
-                // Convert \\n to actual newlines for descriptions
+                // Convert \n to actual newlines for descriptions
                 const description = comp.desc.replace(/\\n/g, '\n');
                 
                 div.innerHTML = `
@@ -1063,7 +1168,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
 
         function startBoundaryDrag(e) {
             // Don't drag if clicking on the distribute button
-            if (e.target.classList.contains('distribute-btn')) {
+            if (e.target.closest('.distribute-btn')) {
                 return;
             }
             
@@ -1073,7 +1178,7 @@ Rel_D(kafka, loc_app, "Consumes Updates", "Kafka Protocol")`;
             }
             
             // Don't drag if clicking on the label (except the text part)
-            if (e.target.classList.contains('boundary-label') && !e.target.classList.contains('boundary')) {
+            if (e.target.closest('.boundary-label') && !e.target.classList.contains('boundary')) {
                 return;
             }
             
