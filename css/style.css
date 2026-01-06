@@ -1,0 +1,710 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap');
+
+:root {
+    --bg-color: #f8fafc;
+    --panel-bg: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-text: #ffffff;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --radius: 0.5rem;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 24px;
+    line-height: 1.5;
+    transition: background 0.3s;
+}
+
+/* Sketch Mode Overrides */
+body.sketch-mode {
+    font-family: 'Caveat', cursive;
+    background: linear-gradient(135deg, #fdfbf7 0%, #f4f0e6 100%);
+    --text-primary: #2d3748;
+    --border-color: #94a3b8;
+}
+
+body.sketch-mode h1,
+body.sketch-mode button,
+body.sketch-mode .component-title,
+body.sketch-mode .component-desc,
+body.sketch-mode .boundary-label,
+body.sketch-mode .arrow-label {
+    font-family: 'Caveat', cursive;
+}
+
+body.sketch-mode .input-panel textarea {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: var(--text-primary);
+    text-align: left;
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+body.sketch-mode h1 {
+    font-size: 32px;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    transition: grid-template-columns 0.3s ease;
+    position: relative;
+}
+
+.main-layout.collapsed {
+    grid-template-columns: 0px 1fr;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+}
+
+body.sketch-mode .panel {
+    border-radius: 2px 255px 3px 25px / 255px 5px 225px 3px;
+    border: 2px solid var(--text-primary);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+}
+
+.input-panel {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.main-layout.collapsed .input-panel {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+}
+
+.input-panel h2 {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-panel textarea {
+    width: 100%;
+    min-height: 400px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 13px;
+    resize: vertical;
+    line-height: 1.6;
+    background-color: #f8fafc;
+    color: var(--text-primary);
+    transition: border-color 0.2s;
+}
+
+.input-panel textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    ring: 2px solid var(--primary-color);
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+body.sketch-mode button {
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    border: 2px solid var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: white;
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.example-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.example-link:hover {
+    text-decoration: underline;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.controls button {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+body.sketch-mode .controls button {
+    font-size: 15px;
+}
+
+.toggle-panel-btn {
+    position: absolute;
+    left: -16px;
+    top: 24px;
+    z-index: 100;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: white !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
+}
+
+.toggle-panel-btn:hover {
+    color: var(--primary-color) !important;
+    transform: scale(1.1);
+}
+
+.main-layout.collapsed .toggle-panel-btn {
+    left: 0;
+}
+
+/* Editor Styles */
+.component-editor {
+    position: fixed;
+    right: 24px;
+    top: 84px;
+    width: 300px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    z-index: 2000;
+    display: none;
+}
+
+body.sketch-mode .component-editor {
+    border-radius: 5px;
+    border: 2px solid var(--text-primary);
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+}
+
+.component-editor.active {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.component-editor h3 {
+    margin: 0 0 16px 0;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 600;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.editor-group {
+    margin-bottom: 16px;
+}
+
+.editor-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.editor-group input[type="color"] {
+    width: 100%;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    padding: 2px;
+    background: white;
+}
+
+.editor-group input[type="number"],
+.editor-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background-color: white;
+    color: var(--text-primary);
+}
+
+.editor-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+}
+
+.editor-close:hover {
+    color: var(--danger-color);
+    background: none;
+    transform: none;
+}
+
+/* Canvas & Diagram */
+#canvas {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 0 20px rgb(0 0 0 / 0.02);
+    position: relative;
+    width: 100%;
+    min-width: 1200px;
+    height: 1000px;
+    overflow: auto;
+    resize: both;
+    min-height: 600px;
+}
+
+body.sketch-mode #canvas {
+    border: 2px solid var(--text-primary);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+#diagram-title {
+    text-align: center;
+    padding: 24px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Component Styles - Clean & Flat (Default) */
+.component {
+    position: absolute;
+    border-radius: 6px;
+    padding: 16px;
+    cursor: move;
+    box-shadow: var(--shadow-sm);
+    z-index: 10;
+    transition: box-shadow 0.2s, transform 0.2s;
+    min-width: 180px;
+    text-align: center;
+    background-color: white;
+    border: 2px solid var(--border-color);
+}
+
+.component:hover {
+    box-shadow: var(--shadow-md);
+    z-index: 11;
+    transform: translateY(-2px);
+}
+
+.component.selected {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+    border-color: var(--primary-color) !important;
+    z-index: 12;
+}
+
+.component.dragging {
+    opacity: 0.9;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+    cursor: grabbing;
+}
+
+.component.boundary-constrained {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Sketch Mode Component Styles */
+body.sketch-mode .component {
+    border-radius: 3px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transform: rotate(-0.5deg);
+    border-style: solid;
+    border-width: 2px;
+}
+
+body.sketch-mode .component:nth-child(even) {
+    transform: rotate(0.5deg);
+}
+
+body.sketch-mode .component:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+}
+
+.component-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: inherit;
+}
+
+body.sketch-mode .component-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.component-tech {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.7;
+    margin-bottom: 6px;
+    color: inherit;
+}
+
+body.sketch-mode .component-tech {
+    font-size: 16px;
+    font-family: 'Caveat', cursive;
+}
+
+.component-desc {
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.8;
+    white-space: pre-line;
+    color: inherit;
+}
+
+body.sketch-mode .component-desc {
+    font-size: 16px;
+}
+
+/* Modern Color Palette (Default) */
+.person { background: #eff6ff; color: #1e3a8a; border: 2px solid #bfdbfe; }
+.external { background: #f8fafc; color: #475569; border: 2px solid #cbd5e1; }
+.container-comp { background: #f0f9ff; color: #0c4a6e; border: 2px solid #bae6fd; }
+.database { background: #f0fdf4; color: #14532d; border: 2px solid #bbf7d0; border-radius: 6px 6px 50% 50% / 6px 6px 20% 20%; }
+.queue { background: #faf5ff; color: #581c87; border: 2px solid #e9d5ff; }
+
+/* Sketch Mode Colors (Slightly more saturated borders) */
+body.sketch-mode .person { border-color: #1e3a8a; }
+body.sketch-mode .external { border-color: #475569; }
+body.sketch-mode .container-comp { border-color: #0c4a6e; }
+body.sketch-mode .database { border-color: #14532d; border-radius: 8px 8px 50% 50% / 8px 8px 20% 20%; }
+body.sketch-mode .queue { border-color: #581c87; }
+
+/* Fill Patterns (for Sketch Mode) */
+.fill-pattern-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: inherit;
+    overflow: hidden;
+    opacity: 0.2;
+}
+
+.fill-hachure {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 3px, currentColor 3px, currentColor 4px);
+}
+
+.fill-cross-hatch {
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 3px, currentColor 3px, currentColor 4px),
+        repeating-linear-gradient(-45deg, transparent, transparent 3px, currentColor 3px, currentColor 4px);
+}
+
+.fill-dots {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 8px 8px;
+}
+
+/* Boundary Styles */
+.boundary {
+    position: absolute;
+    border: 2px dashed #cbd5e1;
+    background: rgba(248, 250, 252, 0.5);
+    border-radius: 8px;
+    z-index: 0;
+    cursor: move;
+    transition: background-color 0.2s;
+}
+
+body.sketch-mode .boundary {
+    border: 2px dashed #94a3b8;
+    background: rgba(255, 255, 224, 0.2);
+    transform: rotate(-0.3deg);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.boundary:hover {
+    background: rgba(241, 245, 249, 0.8);
+    border-color: #94a3b8;
+}
+
+.boundary-label {
+    position: absolute;
+    top: -14px;
+    left: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 12px;
+    background: white;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-sm);
+    z-index: 5;
+}
+
+body.sketch-mode .boundary-label {
+    font-size: 16px;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    border: 2px solid var(--border-color);
+    top: -18px;
+}
+
+.distribute-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.distribute-btn:hover {
+    background-color: #f1f5f9;
+    color: var(--primary-color);
+}
+
+/* Connections */
+.arrow-label {
+    background: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-secondary);
+    pointer-events: none;
+    z-index: 5;
+}
+
+body.sketch-mode .arrow-label {
+    font-size: 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 3px;
+    transform: rotate(-1deg);
+    background: #fffef7;
+}
+
+.arrow-label-tech {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+body.sketch-mode .arrow-label-tech {
+    font-size: 14px;
+    font-family: 'Caveat', cursive;
+}
+
+.connection-line {
+    stroke: #64748b;
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#arrowhead);
+}
+
+body.sketch-mode .connection-line {
+    stroke: #2d3748;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+marker {
+    fill: #64748b;
+}
+
+body.sketch-mode marker {
+    fill: #2d3748;
+}
+
+/* Messages */
+#message {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+}
+
+#message.active {
+    display: block;
+}
+
+.error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.success {
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+
+.help-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 24px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+body.sketch-mode .help-text {
+    background: #fffef7;
+    font-size: 15px;
+}
+
+.help-text code {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
+}
+
+.help-text strong {
+    color: var(--text-primary);
+}
+
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    .toggle-panel-btn {
+        display: none;
+    }
+}

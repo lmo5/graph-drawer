@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid C4 Diagram Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Icons SVG Sprite -->
+    <svg style="display: none;">
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></symbol>
+        <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></symbol>
+        <symbol id="icon-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></symbol>
+        <symbol id="icon-move-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 8 22 12 18 16"></polyline><polyline points="6 8 2 12 6 16"></polyline><line x1="2" y1="12" x2="22" y2="12"></line></symbol>
+        <symbol id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></symbol>
+        <symbol id="icon-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></symbol>
+        <symbol id="icon-edit-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></symbol>
+    </svg>
+
+    <div class="container">
+        <h1>
+            <svg class="icon"><use href="#icon-layout"/></svg>
+            Mermaid C4 Diagram Generator
+            <div style="flex-grow: 1;"></div>
+            <button class="btn-secondary" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Sketch Mode">
+                <svg class="icon"><use href="#icon-edit-3"/></svg> Sketch Mode
+            </button>
+        </h1>
+        
+        <div class="main-layout" id="mainLayout">
+            <button class="toggle-panel-btn" onclick="toggleInputPanel()" title="Hide Input Panel">
+                <svg class="icon"><use href="#icon-chevron-left"/></svg>
+            </button>
+        
+            <div class="panel input-panel">
+                <h2>
+                    <svg class="icon"><use href="#icon-layout"/></svg>
+                    Editor
+                </h2>
+                <textarea id="mermaidInput" placeholder="Paste your Mermaid C4 diagram here..."></textarea>
+                <button class="btn-primary btn-block" onclick="loadDiagram()">
+                    <svg class="icon"><use href="#icon-play"/></svg>
+                    Generate Diagram
+                </button>
+                <a class="example-link" onclick="loadExample()">Load Example Template</a>
+                
+                <div id="message"></div>
+
+                <div class="help-text">
+                    <strong>Syntax Guide:</strong><br><br>
+                    <code>Person(id, "Title", "Desc")</code><br>
+                    <code>System_Ext(id, "Title", "Desc")</code><br>
+                    <code>Container(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerDb(id, "Title", "Tech", "Desc")</code><br>
+                    <code>ContainerQueue(id, "Title", "Tech", "Desc")</code><br>
+                    <code>System_Boundary(id, "Label") { ... }</code><br>
+                    <code>Rel(from, to, "Label", "Tech")</code><br><br>
+                    
+                    <strong>Features:</strong><br>
+                    • Click components to customize colors<br>
+                    • Drag boundaries to move groups<br>
+                    • Use the distribute tool on boundaries<br>
+                    • Toggle "Sketch Mode" for a hand-drawn look
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="controls">
+                    <button class="btn-secondary" onclick="resetPositions()">
+                        <svg class="icon"><use href="#icon-refresh"/></svg> Reset
+                    </button>
+                    <button class="btn-secondary" onclick="toggleGrid()">
+                        <svg class="icon"><use href="#icon-grid"/></svg> Grid
+                    </button>
+                    <button class="btn-secondary" onclick="autoLayout()">
+                        <svg class="icon"><use href="#icon-layout"/></svg> Auto-Layout
+                    </button>
+                    <div style="flex-grow: 1;"></div>
+                    <button class="btn-secondary" onclick="resizeCanvas('larger')" title="Increase Height">
+                        <svg class="icon"><use href="#icon-arrow-down"/></svg>
+                    </button>
+                    <button class="btn-secondary" onclick="resizeCanvas('wider')" title="Increase Width">
+                        <svg class="icon"><use href="#icon-maximize"/></svg>
+                    </button>
+                    <button class="btn-secondary" onclick="exportPNG()">
+                        <svg class="icon"><use href="#icon-download"/></svg> PNG
+                    </button>
+                    <button class="btn-secondary" onclick="exportSVG()">
+                        <svg class="icon"><use href="#icon-download"/></svg> SVG
+                    </button>
+                </div>
+                
+                <div id="canvas">
+                    <div id="diagram-title"></div>
+                    <svg id="connections">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Editor Panel -->
+        <div class="component-editor" id="componentEditor">
+            <h3>
+                <span>Edit Style</span>
+                <button class="editor-close" onclick="closeEditor()">
+                    <svg class="icon"><use href="#icon-x"/></svg>
+                </button>
+            </h3>
+            
+            <div class="editor-group">
+                <label>Background Color</label>
+                <input type="color" id="editorBgColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Text Color</label>
+                <input type="color" id="editorTextColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Color</label>
+                <input type="color" id="editorBorderColor" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Width (px)</label>
+                <input type="number" id="editorBorderWidth" min="1" max="10" value="2" onchange="updateComponentStyle()">
+            </div>
+            
+            <div class="editor-group">
+                <label>Border Style</label>
+                <select id="editorBorderStyle" onchange="updateComponentStyle()">
+                    <option value="solid">Solid</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                    <option value="double">Double</option>
+                </select>
+            </div>
+
+            <!-- New Fill Style for Sketch Mode -->
+            <div class="editor-group" id="editorFillGroup" style="display: none;">
+                <label>Fill Pattern (Sketch Mode)</label>
+                <select id="editorFillStyle" onchange="updateComponentStyle()">
+                    <option value="solid">Solid</option>
+                    <option value="hachure">Hachure</option>
+                    <option value="cross-hatch">Cross-Hatch</option>
+                    <option value="dots">Dots</option>
+                    <option value="none">Transparent</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/parser.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
